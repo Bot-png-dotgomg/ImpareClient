@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Impare Client</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI,Arial;
+    background:radial-gradient(circle at top,#081a2f,#000);
+    color:#eaf6ff;
+}
+header{
+    padding:60px 20px;
+    text-align:center;
+    border-bottom:1px solid #0af;
+}
+header h1{
+    font-size:52px;
+    color:#1ea7ff;
+}
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:40px 20px;
+}
+.card{
+    background:rgba(0,15,30,.9);
+    border:1px solid #0af;
+    border-radius:14px;
+    padding:30px;
+    box-shadow:0 0 30px rgba(0,150,255,.2);
+    margin-bottom:30px;
+}
+.flex{display:flex;gap:30px;align-items:center;}
+img.logo{
+    width:160px;
+    border-radius:14px;
+    border:1px solid #0af;
+}
+.price{font-size:40px;color:#00c3ff;}
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:14px 40px;
+    background:linear-gradient(90deg,#007bff,#00c3ff);
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    box-shadow:0 0 20px rgba(0,195,255,.6);
+}
+.btn:hover{transform:scale(1.05);}
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:none;
+}
+.hidden{display:none;}
+footer{
+    text-align:center;
+    color:#6aaedb;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Impare Client</h1>
+<p>Premium HVH Cheat Platform</p>
+</header>
+
+<section id="shop" class="card">
+<div class="flex">
+<img src="logo.jpg" class="logo">
+<div>
+<h2>Описание</h2>
+<p>
+Мы революционный чит который идеально подходит под РиллиВорлд и любые ХВХ сервера
+</p>
+<div class="price">550 ₽</div>
+<a class="btn" onclick="show('login')">Купить</a>
+</div>
+</div>
+</section>
+
+<section id="login" class="card hidden">
+<h2>Вход</h2>
+<input id="luser" placeholder="Логин">
+<input id="lpass" type="password" placeholder="Пароль">
+<a class="btn" onclick="login()">Войти</a>
+<a onclick="show('register')">Регистрация</a>
+</section>
+
+<section id="register" class="card hidden">
+<h2>Регистрация</h2>
+<input id="ruser" placeholder="Логин">
+<input id="rpass" type="password" placeholder="Пароль">
+<a class="btn" onclick="register()">Создать аккаунт</a>
+</section>
+
+<section id="cabinet" class="card hidden">
+<h2>Личный кабинет</h2>
+<p>Статус: <span style="color:#0f9">Активна</span></p>
+<p>Подписка: 30 дней</p>
+<p>HWID: <code id="hwid"></code></p>
+<a class="btn">Скачать Launcher</a>
+</section>
+
+<section id="crypto" class="card hidden">
+<h2>Crypto оплата</h2>
+<p>Оплата через NOWPayments / CryptoBot</p>
+<a class="btn" onclick="paid()">Я оплатил</a>
+</section>
+
+<footer>
+© Impare Client 2026
+</footer>
+
+<script>
+let hwid = navigator.userAgent + screen.width + screen.height;
+document.getElementById("hwid").innerText = btoa(hwid);
+
+function show(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+function register(){
+    show("crypto");
+}
+function login(){
+    show("cabinet");
+}
+function paid(){
+    show("cabinet");
+}
+</script>
+
+</body>
+</html>
